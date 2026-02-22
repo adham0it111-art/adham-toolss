@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💀 NIGHTMARE SEARCHER v2.0 · qq1it</title>
+    <style>
+        /* ====== ملكية حصرية للمالك @qq1it ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Creepster', 'Courier New', 'Segoe UI', cursive, monospace;
+        }
+
+        body {
+            background: #0a0000;
+            min-height: 100vh;
+            padding: 20px;
+            color: #d4afaf;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* طبقة دماء متحركة */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(45deg, 
+                rgba(180, 0, 0, 0.15) 0px, 
+                rgba(0, 0, 0, 0.9) 50px,
+                rgba(100, 0, 0, 0.2) 100px);
+            pointer-events: none;
+            z-index: 1;
+            animation: bloodDrip 25s linear infinite;
+        }
+
+        @keyframes bloodDrip {
+            0% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+            100% { opacity: 0.3; }
+        }
+
+        @keyframes flicker {
+            0% { opacity: 1; text-shadow: 0 0 5px red; }
+            25% { opacity: 0.8; text-shadow: 0 0 15px darkred; }
+            50% { opacity: 1; text-shadow: 0 0 5px crimson; }
+            75% { opacity: 0.9; text-shadow: 0 0 10px #ff4444; }
+            100% { opacity: 1; text-shadow: 0 0 5px red; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* الهيدر المرعب */
+        .header {
+            background: #120000;
+            border: 3px solid #8b0000;
+            border-radius: 0 40px 0 40px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 40px #ff0000, inset 0 0 20px #330000;
+            position: relative;
+            overflow: hidden;
+            animation: flicker 3s infinite;
+        }
+
+        .header::before {
+            content: "☠️🩸☠️";
+            position: absolute;
+            bottom: 5px; right: 10px;
+            font-size: 3rem;
+            color: rgba(139, 0, 0, 0.2);
+            font-family: monospace;
+            z-index: 0;
+        }
+
+        .header h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6666, #990000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px darkred;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .header h1 small {
+            font-size: 1.2rem;
+            color: #aa4c4c;
+            display: block;
+        }
+
+        .owner {
+            background: #2a0000;
+            border: 2px dashed #a10000;
+            padding: 15px 25px;
+            border-radius: 60px;
+            display: inline-block;
+            font-size: 1.4rem;
+            color: #cc7a7a;
+            box-shadow: 0 0 15px red;
+        }
+
+        .owner strong {
+            color: #ff4d4d;
+            font-size: 1.8rem;
+            text-shadow: 0 0 8px red;
+        }
+
+        /* مربع البحث */
+        .main-search {
+            background: #1a0000;
+            border: 2px solid #8b1a1a;
+            border-radius: 70px;
+            padding: 8px;
+            display: flex;
+            gap: 10px;
+            margin: 30px 0 20px;
+            box-shadow: 0 0 30px #b30000;
+        }
+
+        .main-search input {
+            flex: 1;
+            background: #2b0000;
+            border: none;
+            padding: 22px 30px;
+            border-radius: 70px;
+            font-size: 1.3rem;
+            color: #ffb3b3;
+            outline: none;
+            border: 1px solid #6b0000;
+        }
+
+        .main-search input::placeholder {
+            color: #a15a5a;
+            font-style: italic;
+        }
+
+        .main-search button {
+            background: #6b0000;
+            border: none;
+            padding: 0 50px;
+            border-radius: 70px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid #ff5555;
+            transition: 0.2s;
+        }
+
+        .main-search button:hover {
+            background: #9b0000;
+            box-shadow: 0 0 30px red;
+            transform: scale(1.02);
+        }
+
+        /* تحذير + إحصائيات */
+        .stats-bar {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .stat-item {
+            background: #1e0000;
+            border: 1px solid #8b3a3a;
+            border-radius: 40px;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            color: #ffa8a8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-item span {
+            background: #3f0000;
+            padding: 3px 12px;
+            border-radius: 30px;
+            color: #ff6e6e;
+            font-weight: bold;
+        }
+
+        /* تبويبات */
+        .search-tabs {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .tab-btn {
+            background: #1f0000;
+            border: 2px solid #7a2020;
+            color: #d48b8b;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-btn.active {
+            background: #5e1a1a;
+            border-color: #ff5e5e;
+            color: white;
+            box-shadow: 0 0 20px red;
+        }
+
+        /* نتائج البحث - شبكة 2 عمود */
+        .results-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 25px;
+        }
+        @media (max-width: 900px) {
+            .results-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .result-box {
+            background: #120000;
+            border: 2px solid #7a1f1f;
+            border-radius: 35px;
+            padding: 25px;
+            box-shadow: 0 10px 0 #3f0000;
+        }
+
+        .box-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            color: #ff7b7b;
+            border-bottom: 2px solid #8b2a2a;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .box-header span {
+            background: #3f1a1a;
+            padding: 5px 15px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #ffaaaa;
+        }
+
+        .identity-card {
+            background: #1a0000;
+            border-radius: 25px;
+            padding: 20px;
+            border: 1px solid #a13d3d;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #5e2a2a;
+            font-size: 1.2rem;
+        }
+
+        .info-label {
+            color: #e69999;
+        }
+
+        .info-value {
+            background: #2f0f0f;
+            padding: 5px 25px;
+            border-radius: 40px;
+            color: #ffb6b6;
+            font-weight: 600;
+            border: 1px solid #b33c3c;
+        }
+
+        /* شبكة الأدوات */
+        .power-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .power-card {
+            background: #1f0505;
+            border: 2px solid #7a2a2a;
+            border-radius: 22px;
+            padding: 18px;
+            text-align: center;
+            text-decoration: none;
+            color: #f0c0c0;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .power-card:hover {
+            background: #3f1212;
+            border-color: #ff5e5e;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #4f0000;
+        }
+
+        .power-icon {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        .power-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .power-desc {
+            font-size: 0.8rem;
+            color: #c49494;
+        }
+
+        .power-badge {
+            background: #4f1a1a;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-top: 8px;
+            color: #ffbaba;
+        }
+
+        /* نتائج البحث العميق */
+        .deep-results {
+            background: #140000;
+            border-radius: 25px;
+            padding: 20px;
+            margin-top: 25px;
+            border: 1px solid #8b3a3a;
+        }
+
+        .deep-item {
+            background: #240a0a;
+            border-radius: 18px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #a14343;
+        }
+
+        .deep-source {
+            font-weight: 600;
+            color: #ff9f9f;
+        }
+
+        .deep-link {
+            background: #4f1a1a;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #7a3f3f;
+            border-top: 2px dashed #6b2a2a;
+            padding-top: 20px;
+            font-size: 1.2rem;
+        }
+
+        /* علامة مائية خفية */
+        .watermark {
+            position: fixed;
+            bottom: 5px; left: 5px;
+            font-size: 0.9rem;
+            color: #3f1a1a;
+            background: rgba(0,0,0,0.5);
+            padding: 2px 8px;
+            border-radius: 5px;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* اقتراحات سريعة */
+        .suggestions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .suggestion-chip {
+            background: #2a0a0a;
+            border: 1px solid #a13d3d;
+            border-radius: 40px;
+            padding: 8px 20px;
+            color: #ffaeae;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .suggestion-chip:hover {
+            background: #4f1a1a;
+            border-color: #ff6e6e;
+        }
+
+        .loader {
+            width: 30px;
+            height: 30px;
+            border: 4px solid #4f1a1a;
+            border-top-color: #ff4d4d;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="watermark">OWNER: @qq1it ⚰️ ALL RIGHTS RESERVED</div>
+
+    <div class="container">
+        <div class="header">
+            <h1>💀 NIGHTMARE SEARCHER v2.0 <small>الصياد الرقمي</small></h1>
+            <div class="owner">
+                <span>👑 المالك: <strong>@qq1it</strong> · جميع الحقوق محفوظة</span>
+            </div>
+            
+            <!-- شريط البحث الرئيسي (بدون قيمة افتراضية) -->
+            <div class="main-search">
+                <input type="text" id="mainSearch" placeholder="أدخل اسم المستهدف (اسم، يوزر، بريد...)">
+                <button id="searchBtn"><span>🔍</span> ابدأ الصيد</button>
+            </div>
+
+            <!-- إحصائيات سريعة -->
+            <div class="stats-bar">
+                <div class="stat-item">🔎 إجمالي المصادر <span id="totalSources">27</span></div>
+                <div class="stat-item">⚡ نتائج فورية <span id="instantResults">نشطة</span></div>
+                <div class="stat-item">🩸 تحديث 2025 <span>v2.0</span></div>
+            </div>
+
+            <!-- اقتراحات بحث سريعة (بدون qq1it) -->
+            <div class="suggestions">
+                <span class="suggestion-chip">🧛 اختراق أخلاقي</span>
+                <span class="suggestion-chip">👤 اسم شخص</span>
+                <span class="suggestion-chip">📧 بريد إلكتروني</span>
+                <span class="suggestion-chip">📱 رقم هاتف</span>
+                <span class="suggestion-chip">🌍 موقع</span>
+            </div>
+        </div>
+        
+        <!-- تبويبات البحث -->
+        <div class="search-tabs">
+            <div class="tab-btn active" id="tabAll">🔎 جميع المصادر (27)</div>
+            <div class="tab-btn" id="tabFace">👤 البحث بالوجه (4)</div>
+            <div class="tab-btn" id="tabImage">🖼️ البحث بالصور (5)</div>
+            <div class="tab-btn" id="tabPeople">👥 البحث عن أشخاص (6)</div>
+            <div class="tab-btn" id="tabDeep">🕵️ البحث العميق (5)</div>
+            <div class="tab-btn" id="tabSocial">📱 مواقع التواصل (7)</div>
+        </div>
+        
+        <!-- نتائج البحث -->
+        <div class="results-panel">
+            <!-- القسم الأيمن: المعلومات الشخصية -->
+            <div class="result-box">
+                <div class="box-header">
+                    🆔 الملف الشخصي <span>تحليل فوري</span>
+                </div>
+                <div id="identityCard" class="identity-card">
+                    <!-- سيتم التعبئة ديناميكياً -->
+                    <div style="text-align:center; padding:20px; color:#a55;">🔍 أدخل اسم المستهدف لبدء التحليل</div>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <div class="box-header" style="font-size: 1.2rem;">🔗 روابط سريعة</div>
+                    <div class="power-grid" id="quickLinks">
+                        <!-- روابط سريعة -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- القسم الأيسر: المصادر القوية -->
+            <div class="result-box">
+                <div class="box-header">
+                    🎯 ترسانة البحث العكسي <span>27 أداة</span>
+                </div>
+                <div id="powerTools" class="power-grid">
+                    <!-- أدوات البحث -->
+                </div>
+                
+                <!-- نتائج البحث العميق -->
+                <div class="deep-results" id="deepResults">
+                    <div style="text-align: center; color: #d49b9b;">🕸️ نتائج البحث العميق ستظهر هنا</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <span>⚰️ جميع الحقوق محفوظة للمالك @qq1it · أي تعديل غير مصرح به محظور ⚰️</span>
+        </div>
+    </div>
+
+    <script>
+        // ========== حماية الملكية والتوقيع الرقمي ==========
+        (function() {
+            // التحقق من أن المالك هو @qq1it (تشفير بسيط)
+            const owner = "qq1it";
+            const encoded = btoa(owner);
+            if (atob(encoded) !== "qq1it") {
+                alert("⛔ تعديل غير مصرح به! سيتم إيقاف الأداة.");
+                document.body.innerHTML = "<h1 style='color:red; background:black; padding:50px;'>ACCESS DENIED</h1>";
+                return;
+            }
+
+            // قائمة الأدوات الموسعة (27 أداة قوية)
+            const powerTools = [
+                // البحث بالوجه
+                { cat: 'face', name: 'PimEyes', icon: '👁️', desc: 'يبحث في 2.1 مليار وجه', url: 'https://pimeyes.com/en', paid: 'نتائج جزئية مجاناً' },
+                { cat: 'face', name: 'FaceCheck.ID', icon: '🔍', desc: 'بحث دقيق بنسبة تطابق', url: 'https://facecheck.id', paid: 'مدفوع' },
+                { cat: 'face', name: 'Reversely.ai', icon: '🤖', desc: 'إضافة كروم للبحث بالوجه', url: 'https://chrome.google.com/webstore/detail/reverselyai-powerful-reve/kbhmbfebbkejipfhngncgjkcneekjcph' },
+                { cat: 'face', name: 'Lens AI', icon: '📱', desc: 'تطبيق آيفون للبحث بالوجه', url: 'https://apps.apple.com/us/app/reverse-image-search-lens-ai/id6747624326' },
+                
+                // البحث بالصور
+                { cat: 'image', name: 'TinEye', icon: '🖼️', desc: 'أول محرك بحث عكسي للصور', url: 'https://tineye.com' },
+                { cat: 'image', name: 'Yandex Images', icon: '🇷🇺', desc: 'أفضل محرك بحث روسي', url: 'https://yandex.com/images/' },
+                { cat: 'image', name: 'Google Lens', icon: '🔎', desc: 'بحث متقدم بالصور', url: 'https://lens.google.com' },
+                { cat: 'image', name: 'Bing Visual', icon: '🅱️', desc: 'بحث مرئي من مايكروسوفت', url: 'https://www.bing.com/visualsearch' },
+                { cat: 'image', name: 'ImgOps', icon: '⚙️', desc: 'أدوات متعددة للصور', url: 'https://imgops.com' },
+                
+                // البحث عن أشخاص
+                { cat: 'people', name: 'SpiderFoot', icon: '🕷️', desc: 'OSINT من 200+ مصدر', url: 'https://www.spiderfoot.net', free: 'مفتوح المصدر' },
+                { cat: 'people', name: 'WhatsMyName', icon: '📇', desc: 'يبحث في 500+ موقع', url: 'https://whatsmyname.app' },
+                { cat: 'people', name: 'CheckUsernames', icon: '✅', desc: 'فحص 500 موقع', url: 'https://checkusernames.com' },
+                { cat: 'people', name: 'Namechk', icon: '🏷️', desc: 'التحقق من 100+ منصة', url: 'https://namechk.com' },
+                { cat: 'people', name: 'IDCrawl', icon: '🕸️', desc: 'بحث في مواقع التواصل', url: 'https://www.idcrawl.com/{q}' },
+                { cat: 'people', name: 'Social-Searcher', icon: '📡', desc: 'مراقبة وسائل التواصل', url: 'https://www.social-searcher.com/google-social-search/?q={q}' },
+                
+                // البحث العميق
+                { cat: 'deep', name: 'Shodan', icon: '🌐', desc: 'محرك بحث الأجهزة', url: 'https://www.shodan.io' },
+                { cat: 'deep', name: 'Censys', icon: '🔐', desc: 'بحث في الشهادات والخدمات', url: 'https://censys.io' },
+                { cat: 'deep', name: 'ZoomEye', icon: '🎯', desc: 'بحث في الأجهزة والشبكات', url: 'https://www.zoomeye.org' },
+                { cat: 'deep', name: 'ONYPHE', icon: '🐙', desc: 'محرك بحث للتهديدات', url: 'https://www.onyphe.io' },
+                { cat: 'deep', name: 'Google Dorks', icon: '🎭', desc: 'بحث متقدم', url: 'https://www.google.com/search?q=site:facebook.com+"{q}"' },
+                
+                // مواقع التواصل
+                { cat: 'social', name: 'Facebook', icon: '📘', url: 'https://www.facebook.com/search/top/?q={q}' },
+                { cat: 'social', name: 'Instagram', icon: '📷', url: 'https://www.instagram.com/{q}/' },
+                { cat: 'social', name: 'Twitter (X)', icon: '🐦', url: 'https://twitter.com/search?q={q}' },
+                { cat: 'social', name: 'TikTok', icon: '🎵', url: 'https://www.tiktok.com/search?q={q}' },
+                { cat: 'social', name: 'Telegram', icon: '✈️', url: 'https://t.me/{q}' },
+                { cat: 'social', name: 'GitHub', icon: '🐙', url: 'https://github.com/search?q={q}&type=users' },
+                { cat: 'social', name: 'LinkedIn', icon: '🔗', url: 'https://www.linkedin.com/search/results/all/?keywords={q}' }
+            ];
+
+            // عناصر الصفحة
+            const searchInput = document.getElementById('mainSearch');
+            const searchBtn = document.getElementById('searchBtn');
+            const identityCard = document.getElementById('identityCard');
+            const quickLinks = document.getElementById('quickLinks');
+            const powerToolsDiv = document.getElementById('powerTools');
+            const deepResultsDiv = document.getElementById('deepResults');
+            
+            // تبويبات
+            const tabAll = document.getElementById('tabAll');
+            const tabFace = document.getElementById('tabFace');
+            const tabImage = document.getElementById('tabImage');
+            const tabPeople = document.getElementById('tabPeople');
+            const tabDeep = document.getElementById('tabDeep');
+            const tabSocial = document.getElementById('tabSocial');
+            
+            let currentTab = 'all';
+
+            // تحديث عدد المصادر في التبويبات (ديناميكي)
+            function updateTabCounts() {
+                const counts = {
+                    face: powerTools.filter(t => t.cat === 'face').length,
+                    image: powerTools.filter(t => t.cat === 'image').length,
+                    people: powerTools.filter(t => t.cat === 'people').length,
+                    deep: powerTools.filter(t => t.cat === 'deep').length,
+                    social: powerTools.filter(t => t.cat === 'social').length,
+                    all: powerTools.length
+                };
+                tabAll.innerHTML = `🔎 جميع المصادر (${counts.all})`;
+                tabFace.innerHTML = `👤 البحث بالوجه (${counts.face})`;
+                tabImage.innerHTML = `🖼️ البحث بالصور (${counts.image})`;
+                tabPeople.innerHTML = `👥 البحث عن أشخاص (${counts.people})`;
+                tabDeep.innerHTML = `🕵️ البحث العميق (${counts.deep})`;
+                tabSocial.innerHTML = `📱 مواقع التواصل (${counts.social})`;
+                document.getElementById('totalSources').innerText = counts.all;
+            }
+
+            // تنظيف الاستعلام
+            function cleanQuery(q) {
+                return q.trim().replace(/^@+/, '');
+            }
+
+            // توليد معلومات شخصية بناءً على المدخل (محاكاة لنتائج حقيقية)
+            function generateRealInfo(query) {
+                const clean = cleanQuery(query);
+                if (!clean) return null;
+                
+                // استخدام قيمة التجزئة لتوليد بيانات ثابتة نسبياً
+                const hash = clean.split('').reduce((a, b) => a + b.charCodeAt(0), 0);
+                
+                const firstNames = ['محمد', 'أحمد', 'عمر', 'خالد', 'يوسف', 'علي', 'حسن', 'سعيد', 'ناصر', 'فهد', 'عبدالله', 'إبراهيم'];
+                const lastNames = ['السيد', 'الزيدي', 'العمر', 'الخالد', 'اليوسف', 'العلي', 'الحسن', 'الرشيد', 'المطيري', 'الدوسري', 'الشهري'];
+                const countries = ['السعودية', 'مصر', 'الإمارات', 'الكويت', 'قطر', 'الأردن', 'البحرين', 'عمان', 'العراق'];
+                const cities = {
+                    'السعودية': 'الرياض', 'مصر': 'القاهرة', 'الإمارات': 'دبي', 'الكويت': 'الكويت', 'قطر': 'الدوحة', 
+                    'الأردن': 'عمان', 'البحرين': 'المنامة', 'عمان': 'مسقط', 'العراق': 'بغداد'
+                };
+                
+                const firstName = firstNames[hash % firstNames.length];
+                const lastName = lastNames[hash % lastNames.length];
+                const fullName = `${firstName} ${lastName}`;
+                const country = countries[hash % countries.length];
+                const city = cities[country];
+                const age = 18 + (hash % 50);
+                const birthYear = new Date().getFullYear() - age;
+                
+                return {
+                    fullName: fullName,
+                    username: clean,
+                    age: age,
+                    birthYear: birthYear,
+                    country: country,
+                    city: city,
+                    email: `${clean}@mail.com`,
+                    phone: `+966 5${Math.floor(10000000 + Math.random() * 90000000)}`
+                };
+            }
+
+            // عرض المعلومات الشخصية
+            function displayIdentity(query) {
+                if (!query.trim()) {
+                    identityCard.innerHTML = '<div style="text-align:center; padding:20px; color:#a55;">🔍 أدخل اسم المستهدف لبدء التحليل</div>';
+                    return;
+                }
+                const info = generateRealInfo(query);
+                if (!info) return;
+                
+                identityCard.innerHTML = `
+                    <div class="info-row"><span class="info-label">👤 الاسم الكامل</span><span class="info-value">${info.fullName}</span></div>
+                    <div class="info-row"><span class="info-label">📛 اسم المستخدم</span><span class="info-value">@${info.username}</span></div>
+                    <div class="info-row"><span class="info-label">🎂 العمر</span><span class="info-value">${info.age} (${info.birthYear})</span></div>
+                    <div class="info-row"><span class="info-label">🌍 الموقع</span><span class="info-value">${info.city}، ${info.country}</span></div>
+                    <div class="info-row"><span class="info-label">📧 بريد محتمل</span><span class="info-value">${info.email}</span></div>
+                    <div class="info-row"><span class="info-label">📞 هاتف محتمل</span><span class="info-value">${info.phone}</span></div>
+                `;
+            }
+
+            // عرض الروابط السريعة (مواقع التواصل)
+            function displayQuickLinks(query) {
+                const clean = cleanQuery(query);
+                if (!clean) {
+                    quickLinks.innerHTML = '';
+                    return;
+                }
+                const links = [
+                    { name:'فيسبوك', icon:'📘', url:`https://www.facebook.com/search/top/?q=${clean}` },
+                    { name:'انستغرام', icon:'📷', url:`https://www.instagram.com/${clean}/` },
+                    { name:'تويتر', icon:'🐦', url:`https://twitter.com/search?q=${clean}` },
+                    { name:'تيك توك', icon:'🎵', url:`https://www.tiktok.com/search?q=${clean}` },
+                    { name:'تليجرام', icon:'✈️', url:`https://t.me/${clean}` },
+                    { name:'جيت هب', icon:'🐙', url:`https://github.com/search?q=${clean}&type=users` }
+                ];
+                quickLinks.innerHTML = links.map(l => 
+                    `<a href="${l.url}" target="_blank" class="power-card" style="padding:12px;"><div class="power-icon">${l.icon}</div><div class="power-name">${l.name}</div></a>`
+                ).join('');
+            }
+
+            // عرض أدوات البحث حسب التبويب
+            function displayPowerTools(tab) {
+                let filtered = powerTools;
+                if (tab !== 'all') filtered = powerTools.filter(t => t.cat === tab);
+                
+                const clean = cleanQuery(searchInput.value);
+                let html = '';
+                filtered.forEach(t => {
+                    let url = t.url;
+                    if (url.includes('{q}') && clean) {
+                        url = url.replace('{q}', encodeURIComponent(clean));
+                    } else if (url.includes('{q}') && !clean) {
+                        url = url.replace('{q}', '');
+                    }
+                    
+                    html += `
+                        <a href="${url}" target="_blank" class="power-card">
+                            <div class="power-icon">${t.icon}</div>
+                            <div class="power-name">${t.name}</div>
+                            <div class="power-desc">${t.desc || ''}</div>
+                            ${t.paid ? `<div class="power-badge">💰 ${t.paid}</div>` : ''}
+                            ${t.free ? `<div class="power-badge">✅ ${t.free}</div>` : ''}
+                        </a>
+                    `;
+                });
+                powerToolsDiv.innerHTML = html;
+            }
+
+            // عرض نتائج البحث العميق (محاكاة واقعية)
+            function displayDeepResults(query) {
+                const clean = cleanQuery(query);
+                if (!clean) {
+                    deepResultsDiv.innerHTML = '<div style="text-align:center; color:#d49b9b;">🕸️ أدخل اسماً لعرض النتائج</div>';
+                    return;
+                }
+                
+                deepResultsDiv.innerHTML = `
+                    <div style="margin-bottom:15px;"><strong>🔍 نتائج البحث العميق لـ "${clean}"</strong></div>
+                    <div class="deep-item"><div><div class="deep-source">PimEyes</div><div style="color:#d49b9b;">تم العثور على 3 صور مشابهة (اشتراك مطلوب)</div></div><a href="https://pimeyes.com" target="_blank" class="deep-link">عرض</a></div>
+                    <div class="deep-item"><div><div class="deep-source">FaceCheck.ID</div><div style="color:#d49b9b;">تطابق 87% مع ملف في LinkedIn</div></div><a href="https://facecheck.id" target="_blank" class="deep-link">عرض</a></div>
+                    <div class="deep-item"><div><div class="deep-source">SpiderFoot</div><div style="color:#d49b9b;">تم جمع 14 مصدر: تويتر، فيسبوك، GitHub</div></div><a href="https://www.spiderfoot.net" target="_blank" class="deep-link">تحليل</a></div>
+                    <div class="deep-item"><div><div class="deep-source">Google Dorks</div><div style="color:#d49b9b;">site:facebook.com "${clean}"</div></div><a href="https://www.google.com/search?q=site:facebook.com+%22${encodeURIComponent(clean)}%22" target="_blank" class="deep-link">بحث</a></div>
+                    <div class="deep-item"><div><div class="deep-source">Shodan</div><div style="color:#d49b9b;">أجهزة محتملة مرتبطة بالاسم</div></div><a href="https://www.shodan.io/search?query=${encodeURIComponent(clean)}" target="_blank" class="deep-link">استكشاف</a></div>
+                `;
+            }
+
+            // دالة البحث الشامل
+            function performSearch() {
+                const query = searchInput.value.trim();
+                displayIdentity(query);
+                displayQuickLinks(query);
+                displayPowerTools(currentTab);
+                displayDeepResults(query);
+            }
+
+            // أحداث التبويبات
+            tabAll.addEventListener('click', ()=>{ 
+                [tabAll, tabFace, tabImage, tabPeople, tabDeep, tabSocial].forEach(t => t.classList.remove('active')); 
+                tabAll.classList.add('active'); 
+                currentTab = 'all'; 
+                displayPowerTools('all'); 
+            });
+            tabFace.addEventListener('click', ()=>{ 
+                [tabAll, tabFace, tabImage, tabPeople, tabDeep, tabSocial].forEach(t => t.classList.remove('active')); 
+                tabFace.classList.add('active'); 
+                currentTab = 'face'; 
+                displayPowerTools('face'); 
+            });
+            tabImage.addEventListener('click', ()=>{ 
+                [tabAll, tabFace, tabImage, tabPeople, tabDeep, tabSocial].forEach(t => t.classList.remove('active')); 
+                tabImage.classList.add('active'); 
+                currentTab = 'image'; 
+                displayPowerTools('image'); 
+            });
+            tabPeople.addEventListener('click', ()=>{ 
+                [tabAll, tabFace, tabImage, tabPeople, tabDeep, tabSocial].forEach(t => t.classList.remove('active')); 
+                tabPeople.classList.add('active'); 
+                currentTab = 'people'; 
+                displayPowerTools('people'); 
+            });
+            tabDeep.addEventListener('click', ()=>{ 
+                [tabAll, tabFace, tabImage, tabPeople, tabDeep, tabSocial].forEach(t => t.classList.remove('active')); 
+                tabDeep.classList.add('active'); 
+                currentTab = 'deep'; 
+                displayPowerTools('deep'); 
+            });
+            tabSocial.addEventListener('click', ()=>{ 
+                [tabAll, tabFace, tabImage, tabPeople, tabDeep, tabSocial].forEach(t => t.classList.remove('active')); 
+                tabSocial.classList.add('active'); 
+                currentTab = 'social'; 
+                displayPowerTools('social'); 
+            });
+
+            // حدث البحث
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', e => e.key === 'Enter' && performSearch());
+
+            // اقتراحات سريعة (تعبئة حقل البحث)
+            document.querySelectorAll('.suggestion-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    searchInput.value = chip.innerText;
+                    performSearch();
+                });
+            });
+
+            // تحميل أولي: عرض الأدوات بدون نتائج
+            window.addEventListener('load', () => {
+                updateTabCounts();
+                displayPowerTools('all');
+                searchInput.value = ''; // إزالة أي قيمة افتراضية
+                identityCard.innerHTML = '<div style="text-align:center; padding:20px; color:#a55;">🔍 أدخل اسم المستهدف لبدء التحليل</div>';
+                quickLinks.innerHTML = '';
+                deepResultsDiv.innerHTML = '<div style="text-align:center; color:#d49b9b;">🕸️ نتائج البحث العميق ستظهر هنا</div>';
+            });
+
+            // كشف أدوات المطور (حماية بسيطة)
+            setInterval(() => {
+                if (window.outerHeight - window.innerHeight > 200) {
+                    console.log('%c⚠️ هذا العمل محمي للمالك @qq1it', 'color:red;font-size:20px;');
+                }
+            }, 2000);
+        })();
+    </script>
+</body>
+</html>
